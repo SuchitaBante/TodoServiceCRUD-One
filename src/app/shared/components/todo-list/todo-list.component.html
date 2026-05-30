@@ -1,0 +1,45 @@
+<div class="card" *ngIf="AllTodos.length > 0; else notodo">
+    <div class="card-body">
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped mt-4">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Task Name</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let todo of AllTodos; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ todo.taskName }}</td>
+                        <td>{{ todo.isCompleted ? 'Yes' : 'No' }}</td>
+
+                        <td>
+                            <button mat-mini-fab color="primary" (click)="onEditTodo(todo)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+
+                        <td>
+                            <button mat-mini-fab color="warn" (click)="onRemoveTodo(todo.id)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #notodo>
+    <p class="alert alert-info">
+        No Todos !!!
+    </p>
+</ng-template>
